@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>货柜整理小游戏</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="title">货柜整理</div>
+      <div class="scoreboard">
+        <span>分数</span>
+        <strong id="score">0</strong>
+        <span class="divider">|</span>
+        <span>剩余时间</span>
+        <strong id="timer">--:--</strong>
+      </div>
+    </header>
+    <main class="main">
+      <section class="left">
+        <div id="grid" class="grid" aria-label="货架网格" role="grid"></div>
+      </section>
+      <section class="right">
+        <div class="skills">
+          <button id="skill-pack" class="btn primary with-badge" title="打包服务：随机消除部分">
+            打包服务 <span class="uses" id="uses-pack">3</span>
+          </button>
+          <button id="skill-autosort" class="btn with-badge" title="整理服务：同类物品自动归位">
+            整理服务 <span class="uses" id="uses-auto">3</span>
+          </button>
+          <button id="skill-swap" class="btn with-badge" title="调换服务：手动聚合同类" data-mode="off">
+            调换服务 <span class="uses" id="uses-swap">3</span>
+          </button>
+        </div>
+        <div class="panel">
+          <div class="row">
+            <button id="reset" class="btn ghost">重开</button>
+          </div>
+          <div class="row help">
+            <h3>规则</h3>
+            <ul>
+              <li>在同一格子中凑齐3个相同物品即可消除并得分。</li>
+              <li>拖动物品在格子之间移动；每格最多堆叠5个。</li>
+              <li>技能：打包(随机消除)、整理(自动归位)、调换(手动聚合)。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <h2 id="modal-title">结算</h2>
+      <p id="modal-message">本局得分：<strong id="final-score">0</strong></p>
+      <div class="modal-actions">
+        <button id="play-again" class="btn primary">再来一局</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+  
+</body>
+</html>
+
+
